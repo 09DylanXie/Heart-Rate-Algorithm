@@ -1,5 +1,4 @@
 """
-Plotting and Visualization Utilities for PPG Heart Rate Algorithm Report (Sections 3 & 4).
 Generates publication-ready Matplotlib figures for:
 1. Raw vs. Filtered PPG Signal + Detected Peaks (Time Domain)
 2. Power Spectral Density / FFT Periodogram (Frequency Domain)
@@ -164,7 +163,6 @@ def plot_parameter_optimization(
 ) -> plt.Figure:
     """
     Plot 4: Parameter Optimization Sweep (Moving Average Window Size & High-Pass Cutoff vs. Accuracy Error).
-    Directly addresses Section 2 & Section 4 requirements.
     """
     window_sizes = [1, 3, 5, 9, 15, 25, 35]
     errors_peak = []
