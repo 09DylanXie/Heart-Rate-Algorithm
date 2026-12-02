@@ -1,12 +1,12 @@
 # To run: python src/main.py data/processed/Samples.csv 512
-# Pass --hplp if you also want to sweep high-pass / low-pass filter alphas
+# Pass --hplp to sweep high-pass / low-pass filter alphas
 
 from itertools import product
 from pathlib import Path
 import sys
 import numpy as np
 
-# make sure repo root is in sys.path for both `python src/main.py` and `python -m src.main`
+# make sure repo root is in sys.path for both python src/main.py and python -m src.main
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -175,7 +175,7 @@ def run_comparisons(ss, fs=FS):
 
 
 def run_sensitivity(ss, fs=FS):
-    print("\n=== Whiteboard Parameter Sensitivity (1-at-a-Time) ===")
+    print("\n=== Parameter Sensitivity (1-at-a-Time) ===")
     sweeps = [
         ("1. High Pass (alpha)", [dict(filt="none" if v is None else "first_order", hp=v) for v in [None, 0.50, 0.675, 0.80, 0.90, 0.95, 0.975, 0.99]], lambda kw: str(kw["hp"])),
         ("2. Low Pass (beta)", [dict(filt="none" if v is None else "first_order", lp=v) for v in [None, 0.20, 0.308, 0.50, 0.70, 0.840, 0.92]], lambda kw: str(kw["lp"])),
